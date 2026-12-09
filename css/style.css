@@ -1,0 +1,967 @@
+
+/* This controls the general appearance of the page */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #0B0B0F;
+  color: #F5F5F5;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+
+/* This styles the header and navigation links */
+
+header {
+  background-color: #15151D;
+  border-bottom: 1px solid #2A2A35;
+  padding: 15px 6%;
+  position: relative;
+  z-index: 10;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+nav h1 {
+  font-size: 26px;
+  color: #F5F5F5;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #C5C5D0;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #E50914;
+}
+
+/* Hide checkbox */
+#menu-toggle {
+  display: none;
+}
+
+/* Menu icon */
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+
+  .menu-icon {
+    display: block;
+  }
+
+  nav {
+    position: relative;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 180px;
+    background-color: #15151D;
+    padding: 15px;
+    gap: 15px;
+    z-index: 100;
+  }
+
+  #menu-toggle:checked ~ .nav-menu {
+    display: flex;
+  }
+}
+
+
+/* This styles the main introduction section */
+
+.hero {
+  padding: 110px 8%;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    #15151D,
+    #0B0B0F 70%
+  );
+}
+
+.hero-label {
+  color: #E50914;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+  animation: fadeUp 0.7s ease both;
+}
+
+.hero h2 {
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.2;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  animation: fadeUp 0.9s ease both;
+}
+
+.hero > p:not(.hero-label) {
+  color: #A8A8B5;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  font-size: 16px;
+  animation: fadeUp 1.1s ease both;
+}
+
+.hero-button {
+  display: inline-block;
+  background-color: #E50914;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.3s ease,
+              transform 0.3s ease;
+  animation: fadeUp 1.3s ease both;
+}
+
+.hero-button:hover {
+  background-color: #B80710;
+  transform: translateY(-3px);
+}
+
+
+/* This controls the appearance of section titles */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  margin: 0 0 10px;
+}
+
+.section-heading p {
+  color: #A8A8B5;
+  margin: 0;
+}
+
+
+/* This styles the featured product cards */
+
+.featured-products {
+  padding: 80px 6%;
+}
+
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.product-card {
+  background-color: #15151D;
+  border: 1px solid #2A2A35;
+  border-radius: 12px;
+  padding: 25px 20px;
+  transition: border-color 0.3s ease,
+              transform 0.3s ease;
+  animation: fadeUp 0.8s ease both;
+}
+
+.product-card:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.product-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.product-card:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.product-card:hover {
+  border-color: #E50914;
+  transform: translateY(-5px);
+}
+
+.product-card h3 {
+  font-size: 20px;
+  margin-top: 0;
+  color: #FFFFFF;
+}
+
+.product-card p {
+  color: #A8A8B5;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.product-card strong {
+  color: #F5F5F5;
+}
+
+
+/* This gives the View Details links a premium button appearance */
+
+.product-card a {
+  display: inline-block;
+  width: fit-content;
+  background: linear-gradient(135deg, #E50914, #B80710);
+  color: #FFFFFF;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  box-shadow: 0 5px 15px rgba(229, 9, 20, 0.18);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              background 0.3s ease;
+}
+
+.product-card a:hover {
+  background: linear-gradient(135deg, #FF1A25, #C90812);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(229, 9, 20, 0.3);
+}
+
+
+/* This styles the reasons customers may choose the store */
+
+.why-choose-us {
+  padding: 80px 6%;
+  background-color: #101016;
+}
+
+.benefits-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.benefit-card {
+  background-color: #15151D;
+  border: 1px solid #2A2A35;
+  border-radius: 10px;
+  padding: 25px 20px;
+  transition: border-color 0.3s ease,
+              transform 0.3s ease;
+  animation: fadeUp 0.8s ease both;
+}
+
+.benefit-card:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.benefit-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.benefit-card:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.benefit-card:hover {
+  border-color: #E50914;
+  transform: translateY(-4px);
+}
+
+.benefit-card h3 {
+  font-size: 19px;
+  color: #FFFFFF;
+  margin-top: 0;
+}
+
+.benefit-card p {
+  color: #A8A8B5;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+
+/* This styles the frequently asked questions */
+
+.faq {
+  padding: 80px 6%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.faq h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+.faq details {
+  background-color: #15151D;
+  border: 1px solid #2A2A35;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  padding: 18px 20px;
+  transition: border-color 0.3s ease;
+}
+
+.faq details[open] {
+  border-color: #E50914;
+}
+
+.faq summary {
+  color: #F5F5F5;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.faq details p {
+  color: #A8A8B5;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+
+/* This styles the footer at the bottom of the page */
+
+.footer {
+  background-color: #15151D;
+  border-top: 1px solid #2A2A35;
+  padding: 55px 6% 15px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer h2,
+.footer h3 {
+  color: #FFFFFF;
+}
+
+.footer p {
+  color: #A8A8B5;
+  font-size: 14px;
+}
+
+.footer-contact a {
+  display: inline-block;
+  color: #E50914;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.footer-contact a:hover {
+  color: #FFFFFF;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #2A2A35;
+  margin-top: 40px;
+  padding-top: 15px;
+}
+
+
+/* This adjusts the layout for tablets and smaller screens */
+
+@media (max-width: 900px) {
+  .product-container,
+  .benefits-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* This adjusts the layout for mobile phones */
+
+@media (max-width: 600px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+
+  nav h1 {
+    font-size: 22px;
+  }
+
+  nav ul {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 75px 6%;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+  }
+
+  .featured-products,
+  .why-choose-us,
+  .faq {
+    padding: 60px 5%;
+  }
+
+  .section-heading h2,
+  .faq h2 {
+    font-size: 27px;
+  }
+
+  .product-container,
+  .benefits-container,
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card,
+  .benefit-card {
+    padding: 22px;
+  }
+
+  .footer {
+    padding: 45px 6% 15px;
+  }
+}
+
+
+/* This creates the fade-up entrance animation */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* This reduces motion for visitors who prefer fewer animations */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* This styles the shop introduction section */
+
+main > section:nth-child(1) {
+  padding: 90px 6%;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    #15151D,
+    #0B0B0F 75%
+  );
+}
+
+main > section:nth-child(1) h2 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 0 0 18px;
+  animation: fadeUp 0.8s ease both;
+}
+
+main > section:nth-child(1) p {
+  max-width: 680px;
+  margin: auto;
+  color: #A8A8B5;
+  font-size: 16px;
+  line-height: 1.8;
+  animation: fadeUp 1s ease both;
+}
+
+
+/* This styles the product category section */
+
+main > section:nth-child(2) {
+  padding: 85px 6%;
+}
+
+main > section:nth-child(2) > h2,
+main > section:nth-child(2) > p {
+  text-align: center;
+}
+
+main > section:nth-child(2) > h2 {
+  font-size: 32px;
+  margin: 0 0 12px;
+}
+
+main > section:nth-child(2) > p {
+  color: #A8A8B5;
+  max-width: 700px;
+  margin: 0 auto 45px;
+  line-height: 1.8;
+}
+
+
+/* This arranges the category cards */
+
+.category-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+
+/* This styles each individual category card */
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: linear-gradient(
+    145deg,
+    #1B1B25,
+    #12121A
+  );
+  border: 1px solid #2A2A35;
+  border-radius: 14px;
+  padding: 28px 22px;
+  min-height: 280px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: fadeUp 0.8s ease both;
+}
+
+.category-card:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.category-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.category-card:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.category-card:hover {
+  transform: translateY(-7px);
+  border-color: #E50914;
+  box-shadow: 0 15px 35px rgba(229, 9, 20, 0.1);
+}
+
+.category-card h3 {
+  color: #FFFFFF;
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+.category-card p {
+  color: #A8A8B5;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+  flex-grow: 1;
+}
+
+
+/* This makes the enquiry links stand out as buttons */
+
+.category-card a {
+  display: inline-block;
+  background-color: #E50914;
+  color: #FFFFFF;
+  text-decoration: none;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-radius: 6px;
+  margin-top: auto;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.category-card a:hover {
+  background-color: #B80710;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(229, 9, 20, 0.25);
+}
+
+
+/* This styles the Why Choose Phone Pals section */
+
+main > section:nth-child(3) {
+  padding: 75px 6%;
+  text-align: center;
+  background-color: #101016;
+  border-top: 1px solid #2A2A35;
+  border-bottom: 1px solid #2A2A35;
+}
+
+main > section:nth-child(3) h2 {
+  color: #FFFFFF;
+  font-size: 32px;
+  margin: 0 0 15px;
+}
+
+main > section:nth-child(3) p {
+  max-width: 700px;
+  margin: auto;
+  color: #A8A8B5;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* This gives the contact page a premium background */
+
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 6%;
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(229, 9, 20, 0.13),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #101016, #0B0B0F 65%);
+}
+
+
+/* This styles the contact introduction */
+
+.contact-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 55px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.contact-intro h2 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 0 0 15px;
+  color: #FFFFFF;
+}
+
+.contact-intro h2::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 3px;
+  background-color: #E50914;
+  margin: 18px auto 0;
+  border-radius: 5px;
+}
+
+.contact-intro p {
+  color: #A8A8B5;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 20px 0 0;
+}
+
+
+/* This arranges the contact cards */
+
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 850px;
+  margin: auto;
+}
+
+
+/* This styles each contact card */
+
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(145deg, #1B1B25, #12121A);
+  border: 1px solid #2A2A35;
+  border-radius: 16px;
+  padding: 40px 28px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  animation: fadeUp 0.9s ease both;
+}
+
+.contact-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+
+/* This adds a subtle red lighting effect */
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 65%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #E50914,
+    transparent
+  );
+  transform: translateX(-50%);
+}
+
+.contact-card:hover {
+  transform: translateY(-8px);
+  border-color: #E50914;
+  box-shadow: 0 18px 40px rgba(229, 9, 20, 0.12);
+}
+
+
+/* This styles the contact icons */
+
+.contact-icon {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 22px;
+  background-color: rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(229, 9, 20, 0.12);
+  transition: transform 0.3s ease;
+}
+
+.contact-icon span {
+  font-size: 30px;
+}
+
+.contact-card:hover .contact-icon {
+  transform: scale(1.1);
+}
+
+
+/* This styles the contact card headings */
+
+.contact-card h3 {
+  color: #FFFFFF;
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.contact-card p {
+  color: #A8A8B5;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 25px;
+}
+
+
+/* This styles the contact buttons */
+
+.contact-card a {
+  display: inline-block;
+  background-color: #E50914;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 12px 25px;
+  border-radius: 7px;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.contact-card a:hover {
+  background-color: #B80710;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(229, 9, 20, 0.25);
+}
+
+
+/* This gives the Shop page footer three columns */
+
+.footer-container:has(.footer-links) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #A8A8B5;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #E50914;
+}
+
+
+/* This adjusts the shop category layout on tablets */
+
+@media (max-width: 900px) {
+  .category-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* This adjusts the contact and shop layouts on mobile phones */
+
+@media (max-width: 600px) {
+  main > section:nth-child(1) {
+    padding: 70px 5%;
+  }
+
+  main > section:nth-child(1) h2 {
+    font-size: 32px;
+  }
+
+  main > section:nth-child(1) p {
+    font-size: 14px;
+  }
+
+  main > section:nth-child(2) {
+    padding: 65px 5%;
+  }
+
+  main > section:nth-child(2) > h2,
+  main > section:nth-child(3) h2 {
+    font-size: 27px;
+  }
+
+  .category-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .category-card {
+    min-height: 0;
+    padding: 28px 24px;
+  }
+
+  main > section:nth-child(3) {
+    padding: 60px 5%;
+  }
+
+  main > section:nth-child(3) p {
+    font-size: 14px;
+  }
+
+  .contact-section {
+    padding: 70px 5%;
+  }
+
+  .contact-intro {
+    margin-bottom: 40px;
+  }
+
+  .contact-intro h2 {
+    font-size: 32px;
+  }
+
+  .contact-intro p {
+    font-size: 14px;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-card {
+    padding: 35px 22px;
+  }
+
+  .footer-container:has(.footer-links) {
+    grid-template-columns: 1fr;
+  }
+  }
+  
